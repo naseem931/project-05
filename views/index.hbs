@@ -1,0 +1,35 @@
+<div class="mt-4">
+  <h1>Dashboard</h1>
+  <p>Welcome to your Expense Tracker dashboard!</p>
+
+  <div class="row mt-4">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">Recent Expenses</div>
+        <ul class="list-group list-group-flush" id="recent-expenses-list">
+          {{#each recentExpenses}}
+          <li class="list-group-item">
+            {{description}} - {{amount}} ({{category_name}}) - {{date}}
+          </li>
+          {{else}}
+          <li class="list-group-item">No recent expenses.</li>
+          {{/each}}
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">Budget Overview</div>
+        <ul class="list-group list-group-flush" id="budget-overview-list">
+          {{#each budgetOverview}}
+          <li class="list-group-item">
+            {{category_name}}: {{total_spent}} / {{amount}}
+          </li>
+          {{else}}
+          <li class="list-group-item">No budgets set.</li>
+          {{/each}}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

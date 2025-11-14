@@ -1,0 +1,97 @@
+<div class="mt-4">
+  <h1>Budgets</h1>
+  <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addBudgetModal">
+    Set New Budget
+  </button>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Budget Amount</th>
+        <th>Spent This Month</th>
+        <th>Remaining</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="budgets-table-body">
+      {{#each budgets}}
+      <tr>
+        <td>{{category_name}}</td>
+        <td>{{amount}}</td>
+        <td>{{total_spent}}</td>
+        <td>{{remaining}}</td>
+        <td>
+          <button class="btn btn-warning btn-sm edit-budget" data-id="{{id}}" data-category-id="{{category_id}}" data-amount="{{amount}}">Edit</button>
+          <button class="btn btn-danger btn-sm delete-budget" data-id="{{id}}">Delete</button>
+        </td>
+      </tr>
+      {{else}}
+      <tr>
+        <td colspan="5">No budgets set.</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <!-- Add Budget Modal -->
+  <div class="modal fade" id="addBudgetModal" tabindex="-1" aria-labelledby="addBudgetModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="addBudgetModalLabel">Set New Budget</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="add-budget-form">
+            <div class="mb-3">
+              <label for="budgetCategory" class="form-label">Category</label>
+              <select class="form-select" id="budgetCategory" required>
+                <option value="">Select a category</option>
+                {{#each categories}}
+                <option value="{{id}}">{{name}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="budgetAmount" class="form-label">Budget Amount</label>
+              <input type="number" class="form-control" id="budgetAmount" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Set Budget</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Budget Modal -->
+  <div class="modal fade" id="editBudgetModal" tabindex="-1" aria-labelledby="editBudgetModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="editBudgetModalLabel">Edit Budget</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="edit-budget-form">
+            <input type="hidden" id="editBudgetId">
+            <div class="mb-3">
+              <label for="editBudgetCategory" class="form-label">Category</label>
+              <select class="form-select" id="editBudgetCategory" required>
+                <option value="">Select a category</option>
+                {{#each categories}}
+                <option value="{{id}}">{{name}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="editBudgetAmount" class="form-label">Budget Amount</label>
+              <input type="number" class="form-control" id="editBudgetAmount" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

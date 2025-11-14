@@ -1,0 +1,113 @@
+<div class="mt-4">
+  <h1>Expenses</h1>
+  <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addExpenseModal">
+    Add New Expense
+  </button>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Amount</th>
+        <th>Description</th>
+        <th>Date</th>
+        <th>Category</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="expenses-table-body">
+      {{#each expenses}}
+      <tr>
+        <td>{{amount}}</td>
+        <td>{{description}}</td>
+        <td>{{date}}</td>
+        <td>{{category_name}}</td>
+        <td>
+          <button class="btn btn-warning btn-sm edit-expense" data-id="{{id}}" data-amount="{{amount}}" data-description="{{description}}" data-date="{{date}}" data-category-id="{{category_id}}">Edit</button>
+          <button class="btn btn-danger btn-sm delete-expense" data-id="{{id}}">Delete</button>
+        </td>
+      </tr>
+      {{else}}
+      <tr>
+        <td colspan="5">No expenses found.</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <!-- Add Expense Modal -->
+  <div class="modal fade" id="addExpenseModal" tabindex="-1" aria-labelledby="addExpenseModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="addExpenseModalLabel">Add New Expense</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="add-expense-form">
+            <div class="mb-3">
+              <label for="expenseAmount" class="form-label">Amount</label>
+              <input type="number" class="form-control" id="expenseAmount" required>
+            </div>
+            <div class="mb-3">
+              <label for="expenseDescription" class="form-label">Description</label>
+              <input type="text" class="form-control" id="expenseDescription">
+            </div>
+            <div class="mb-3">
+              <label for="expenseDate" class="form-label">Date</label>
+              <input type="date" class="form-control" id="expenseDate" required>
+            </div>
+            <div class="mb-3">
+              <label for="expenseCategory" class="form-label">Category</label>
+              <select class="form-select" id="expenseCategory" required>
+                <option value="">Select a category</option>
+                {{#each categories}}
+                <option value="{{id}}">{{name}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Expense</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Expense Modal -->
+  <div class="modal fade" id="editExpenseModal" tabindex="-1" aria-labelledby="editExpenseModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="editExpenseModalLabel">Edit Expense</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="edit-expense-form">
+            <input type="hidden" id="editExpenseId">
+            <div class="mb-3">
+              <label for="editExpenseAmount" class="form-label">Amount</label>
+              <input type="number" class="form-control" id="editExpenseAmount" required>
+            </div>
+            <div class="mb-3">
+              <label for="editExpenseDescription" class="form-label">Description</label>
+              <input type="text" class="form-control" id="editExpenseDescription">
+            </div>
+            <div class="mb-3">
+              <label for="editExpenseDate" class="form-label">Date</label>
+              <input type="date" class="form-control" id="editExpenseDate" required>
+            </div>
+            <div class="mb-3">
+              <label for="editExpenseCategory" class="form-label">Category</label>
+              <select class="form-select" id="editExpenseCategory" required>
+                <option value="">Select a category</option>
+                {{#each categories}}
+                <option value="{{id}}">{{name}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
